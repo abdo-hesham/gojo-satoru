@@ -54,7 +54,7 @@ if (canvas) {
 
   const PAL = {
     blue:   { dark: '#0a1650', base: '#2f6fe6', light: '#a8e6ff', band: '#5cc8ff', dust: '#9fe2ff' },
-    red:    { dark: '#3a0414', base: '#c81f55', light: '#ff9cc0', band: '#ff4f9a', dust: '#ff8fb8' },
+    red:    { dark: '#480a08', base: '#e8392f', light: '#ffa89e', band: '#e8392f', dust: '#e8392f' },
     purple: { dark: '#1c0640', base: '#7a3bea', light: '#e6d2ff', band: '#b685ff', dust: '#d9c2ff' },
   };
   const col = (h) => new THREE.Color(h);

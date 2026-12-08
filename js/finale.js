@@ -74,7 +74,7 @@
     // big planet-like spheres (anime Blue / Red): cloudy grainy body, light ribbons sweeping through and trailing out
     const PAL = {
       blue: { base: [58, 120, 235], light: [150, 225, 255], dark: [20, 30, 110], band: [120, 200, 255] },
-      red: { base: [205, 36, 84], light: [255, 150, 190], dark: [80, 8, 30], band: [255, 95, 160] },
+      red: { base: [232, 57, 47], light: [255, 168, 158], dark: [72, 10, 8], band: [232, 57, 47] },
       purple: { base: [120, 60, 220], light: [225, 195, 255], dark: [40, 10, 90], band: [190, 140, 255] },
     };
     const rgb = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;

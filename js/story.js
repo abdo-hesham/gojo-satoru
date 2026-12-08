@@ -23,6 +23,11 @@
   // ---------- the word as a texture (positions read from the DOM letters) ----------
   let D = null, texCanvas = null, xf = { x: 0, y: 0, scale: 1 }, box0 = { cx: 0, cy: 0, w: 1, h: 1 }, texKey = '';
   function buildTexture() {
+    // measure the stage untransformed: this can run mid-portal while cover.js has the stage
+    // zoomed (scale 1.45, translated), which would bake a bigger, lower word into the texture.
+    // Synchronous, so the cleared transform is never painted.
+    const keepT = stage.style.transform;
+    stage.style.transform = 'none';
     const wr = word.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     const S = Math.min(2, 4096 / (wr.width + 2 * PAD));
     const c = document.createElement('canvas');
@@ -42,6 +47,7 @@
     xf = { x: wr.left - sr.left - PAD, y: wr.top - sr.top - PAD, scale: 1 / S };
     box0 = { cx: wr.left - sr.left + wr.width / 2, cy: wr.top - sr.top + wr.height / 2, w: wr.width, h: wr.height };
     texKey = `${innerWidth}|${innerHeight}|${fs}`;
+    stage.style.transform = keepT;
     return c;
   }
 

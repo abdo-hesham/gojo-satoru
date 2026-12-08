@@ -23,17 +23,17 @@
   let cur = -1, labelT = 0, queued = false;
   function update() {
     queued = false;
-    if (scrollX) scrollTo(0, scrollY);                         // safety: snap back if anything shifted the page sideways
+    if (Math.abs(scrollX) >= 1) scrollTo(0, scrollY);          // safety: snap back if anything shifted the page sideways (sub-pixel noise is ignored: on iOS a scrollTo kills the momentum)
     const mid = scrollY + innerHeight * 0.5;
     let i = 0;
     secs.forEach((s, k) => { if (mid >= s.el.offsetTop) i = k; });
     const el = secs[i].el;
-    bar.style.transform = `scaleY(${clamp((scrollY - el.offsetTop) / Math.max(1, el.offsetHeight - innerHeight)).toFixed(4)})`;
+    if (bar) bar.style.transform = `scaleY(${clamp((scrollY - el.offsetTop) / Math.max(1, el.offsetHeight - innerHeight)).toFixed(4)})`;
     frame.classList.toggle('scrolled', scrollY > 40);
     if (i === cur) return;
     const first = cur < 0;
     cur = i;
-    num.textContent = String(i + 1).padStart(2, '0');
+    if (num) num.textContent = String(i + 1).padStart(2, '0');
     menuLinks.forEach((a) => a.classList.toggle('active', +a.dataset.go === i));
     clearTimeout(labelT);
     if (first) { label.textContent = secs[i].name; return; }

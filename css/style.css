@@ -4,6 +4,7 @@
 
 :root {
   --blue: #6fd3ff;
+  --red: #e8392f;    /* the one red of the site (rgb 232, 57, 47) */
   --ink: #f2f2f2;
   --pad: clamp(18px, 2.6vw, 44px);
   --display: 'Cormorant Garamond', 'Times New Roman', serif;
@@ -11,10 +12,11 @@
 
 html { background: #000; }
 /* never scroll sideways: the eye dive scales the hero up to 15x past the screen edge.
-   clip (not hidden) so the sticky stages keep working */
+   clip (not hidden) so the sticky stages keep working. Only on the root: a clipping
+   parent around a sticky stage makes iOS Safari move it on the main thread, a frame
+   late, so the whole pinned screen shakes while you scroll */
 html, body { overflow-x: hidden; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
-.track, .st, .ho, .fi { overflow-x: clip; }
 body {
   background: #000;
   color: var(--ink);
@@ -244,7 +246,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   line-height: 1;
   letter-spacing: .12em;
   text-indent: .12em;
-  color: #e8392f;
+  color: var(--red);
 }
 .hook-title .vs em {
   display: inline-block;
@@ -330,15 +332,6 @@ html.is-loading .frame { opacity: 0; transition: none; }
   color: rgba(255, 255, 255, .62);
 }
 
-.fr-count {
-  position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font-family: var(--display); transition: opacity .4s;
-}
-.fr-count b { font-size: 20px; font-weight: 700; letter-spacing: .05em; }
-.fr-count span { font-size: 13px; color: rgba(255, 255, 255, .4); }
-.fr-count i { position: relative; width: 1px; height: 64px; background: rgba(255, 255, 255, .2); overflow: hidden; }
-.fr-count em { position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: #fff; transform-origin: top; transform: scaleY(0); }
 .fr-label {
   position: absolute; right: var(--pad); top: 50%;
   transform: translate(50%, -50%) rotate(90deg) translateY(-50%);
@@ -360,7 +353,7 @@ html.is-loading .frame { opacity: 0; transition: none; }
 .frame.scrolled .fr-scroll { opacity: 0; }
 
 /* menu open: frame hides everything but the menu button */
-.menu-open .fr-logo, .menu-open .fr-count, .menu-open .fr-label, .menu-open .fr-scroll { opacity: 0; pointer-events: none; }
+.menu-open .fr-logo, .menu-open .fr-label, .menu-open .fr-scroll { opacity: 0; pointer-events: none; }
 .menu-open .fr-ico i:first-child { transform: translateY(3px) rotate(45deg); }
 .menu-open .fr-ico i:last-child { transform: translateY(-3px) rotate(-45deg); }
 
@@ -414,18 +407,18 @@ html.is-loading .frame { opacity: 0; transition: none; }
   .menu { grid-template-columns: 1fr; grid-template-rows: 38% 62%; }
   .menu-grid { width: auto; right: var(--pad); top: 76px; }
   .fr-txt small { display: none; }
-  .fr-count, .fr-label { display: none; }
+  .fr-label { display: none; }
 }
 
 /* ---------- Story ---------- */
 .st { position: relative; height: 760vh; margin-top: -100vh; }   /* slides in over the hero's last screen */
 .st-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
-.st-bg { position: absolute; top: 0; bottom: 0; right: 0; width: 66%; }
+.st-bg { position: absolute; inset: 0; }   /* centred art; the copy sits over its darkened sides */
 .st-bg img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%;
   opacity: 0; transition: opacity 1.4s ease; filter: saturate(.7) brightness(.62) contrast(1.05);
-  -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 46%, #000 30%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 70% at 50% 46%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 46% 110% at 50% 46%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 110% at 50% 46%, #000 40%, transparent 100%);
   will-change: transform, opacity;
 }
 .st-bg img.on { opacity: .8; }
@@ -549,13 +542,13 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   font-size: 11px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: rgba(255, 255, 255, .7);
 }
 .ho-kicker i { width: 34px; height: 1px; background: linear-gradient(90deg, #6fd3ff, #b27aff); }
-.ho-kicker i:last-child { background: linear-gradient(90deg, #b27aff, #ff5c48); }
+.ho-kicker i:last-child { background: linear-gradient(90deg, #b27aff, var(--red)); }
 .ho-line {
   position: relative; margin: 0; white-space: nowrap; will-change: transform, filter;
   font-family: var(--display); font-weight: 600; font-size: clamp(34px, 4.7vw, 86px); line-height: 1.08; color: #fff;
 }
 .ho-l1 { text-shadow: 0 2px 22px rgba(0, 0, 0, .8), 0 0 4px rgba(0, 0, 0, .6), 0 0 30px rgba(111, 211, 255, var(--tint, .5)); }
-.ho-l2 { text-shadow: 0 2px 22px rgba(0, 0, 0, .8), 0 0 4px rgba(0, 0, 0, .6), 0 0 30px rgba(255, 92, 72, var(--tint, .5)); }
+.ho-l2 { text-shadow: 0 2px 22px rgba(0, 0, 0, .8), 0 0 4px rgba(0, 0, 0, .6), 0 0 30px rgba(232, 57, 47, var(--tint, .5)); }
 .ho-line em {
   font-style: normal;
   background: linear-gradient(105deg, #c9a4ff 0%, #c9a4ff 38%, #efe4ff 46%, #fff 50%, #efe4ff 54%, #c9a4ff 62%, #c9a4ff 100%);
@@ -569,7 +562,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   font-size: 10px; letter-spacing: .4em; text-transform: uppercase; opacity: var(--tag, 1);
 }
 .ho-l1 .ho-tag { right: calc(100% + 26px); color: #6fd3ff; }
-.ho-l2 .ho-tag { left: calc(100% + 26px); color: #ff5c48; }
+.ho-l2 .ho-tag { left: calc(100% + 26px); color: var(--red); }
 .ho-sign {
   display: flex; align-items: center; gap: 14px; margin-top: 30px; opacity: 0;
   font-size: 11px; font-weight: 600; letter-spacing: .38em; text-transform: uppercase; color: #c9a4ff;
@@ -607,7 +600,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .fi-title .ln { display: block; overflow: hidden; padding: .04em .06em; }
 .fi-title b {
   display: block; transform: translate3d(0, 105%, 0); will-change: transform;
-  background: linear-gradient(105deg, #9e1a12 0%, #9e1a12 38%, #ff6a55 46%, #ffd6cc 50%, #ff6a55 54%, #9e1a12 62%, #9e1a12 100%);
+  background: linear-gradient(105deg, var(--red) 0%, var(--red) 38%, var(--red) 46%, #ffd6cc 50%, var(--red) 54%, var(--red) 62%, var(--red) 100%);
   background-size: 320% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: dmSweep 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate;
@@ -654,7 +647,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   position: relative; margin-top: 14px; opacity: 0;
   font-size: clamp(12px, 1vw, 15px); letter-spacing: .5em; padding-left: .5em; color: rgba(255, 255, 255, .6);
 }
-.hook-jp i { font-style: normal; color: #e8392f; margin: 0 .5em; }
+.hook-jp i { font-style: normal; color: var(--red); margin: 0 .5em; }
 .hook.play .hook-jp { animation: fadeIn 1s ease 2.7s forwards; }
 .st-jp {   /* "story", vertical, beside the big word */
   position: absolute; left: calc(8% - 2.6em); top: 50%; transform: translateY(-50%); z-index: 2; margin: 0;
@@ -674,9 +667,37 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   font-family: var(--jp); font-weight: 700; font-size: clamp(110px, 19vw, 300px); line-height: 1; white-space: nowrap;
   color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .13);
 }
-.fi-kicker .jp, .fi-sub .jp { margin-left: .9em; letter-spacing: .3em; color: #ff6a5c; }
+.fi-kicker .jp, .fi-sub .jp { margin-left: .9em; letter-spacing: .3em; color: var(--red); }
 .fi-cta .jp { margin-left: .7em; letter-spacing: .2em; }
 @media (max-width: 760px), (max-aspect-ratio: 5/4) {
   .st-jp { display: none; }
   .ho-jp { right: 4%; font-size: 18px; }
 }
+
+/* the seal breaking: crack glow + sparks between Story and Honored (cover.js) */
+.seal-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 25; pointer-events: none; }
+
+/* Hollow Purple erasing the screen between Honored and Finale (cover.js) */
+.erase-rim, .erase-wave {
+  position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 25; pointer-events: none; opacity: 0; border-radius: 50%;
+}
+.erase-rim {
+  border: 2px solid rgba(236, 214, 255, .95);
+  box-shadow: 0 0 40px 10px rgba(168, 92, 255, .6), inset 0 0 60px 14px rgba(168, 92, 255, .5);
+  background: radial-gradient(circle, transparent 58%, rgba(168, 92, 255, .18) 66%, rgba(206, 150, 255, .45) 70.5%, transparent 71%);
+}
+.erase-wave { border: 1px solid rgba(214, 180, 255, .7); box-shadow: 0 0 24px 4px rgba(168, 92, 255, .35); }
+
+/* zoomed / re-filtered every frame during the transitions: own layers, so the browser moves
+   them instead of repainting the whole screen each frame (repaints lag: unpainted tiles) */
+.ho-inner { will-change: transform, scale; }
+.ho-bg { will-change: transform, filter; }
+.fi-bg { will-change: transform, scale, opacity; }
+
+/* seal + purple: the outgoing screen is cut open, so it sits ABOVE the next one; the next
+   one is pinned from the moment it starts coming in (stage pulled up one screen, sticky
+   pushes it to the top), already painted underneath. flow-root keeps that margin inside. */
+.st { z-index: 3; }
+.ho { z-index: 2; display: flow-root; }
+.fi { z-index: 1; display: flow-root; }
+.ho-stage, .fi-stage { margin-top: -100vh; box-shadow: none; }
