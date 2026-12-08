@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Satoru Gojo — The Honored One</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- only the kanji the page uses (rebuild the text= list when adding Japanese) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&text=%E3%81%8B%E3%81%A6%E3%81%B8%E3%82%8B%E4%B8%8A%E4%B8%8B%E4%BA%94%E4%BB%A3%E5%85%AD%E5%88%9D%E5%8B%9D%E5%8D%B0%E5%8F%B2%E5%91%AA%E5%94%AF%E5%A4%A9%E5%AF%BE%E5%B0%81%E5%B0%8A%E5%B8%AB%E5%BC%8F%E5%BC%B7%E6%82%9F%E6%88%91%E6%9C%80%E6%9D%A1%E7%84%A1%E7%89%A9%E7%89%B9%E7%8B%AC%E7%8F%BE%E7%9C%BC%E7%B4%9A%E8%8C%88%E8%92%BC%E8%99%9A%E8%A1%93%E8%A6%9A%E8%AA%9E%E8%B5%AB%E9%86%92%E9%99%90&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/gojo.webp" />
+  <link rel="preload" as="image" href="assets/sky.webp" />
+  <link rel="stylesheet" href="css/style.css?v=53" />
+</head>
+<body id="top">
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <canvas aria-hidden="true"></canvas>
+    <div class="loader-pct" id="loaderPct">0%</div>
+    <p class="loader-line"><span>The Honored One</span><span class="loader-jp" lang="ja">天上天下 唯我独尊</span>Throughout heaven and earth, I alone am the honored one.</p>
+  </div>
+
+  <!-- Fixed frame (stays put while the sections change underneath) -->
+  <div class="frame" id="frame">
+    <button class="fr-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="fr-ico" aria-hidden="true"><i></i><i></i></span>
+      <span class="fr-txt"><b>Menu</b><small>Jujutsu High archive</small></span>
+    </button>
+    <a class="fr-logo" href="#top" data-go="0">GOJO<small lang="ja">五条悟</small></a>
+    <div class="fr-count" aria-hidden="true"><b id="frNum">01</b><i><em id="frBar"></em></i><span>04</span></div>
+    <div class="fr-label" id="frLabel" aria-hidden="true">The Honored One</div>
+    <div class="fr-scroll" id="frScroll" aria-hidden="true"><i></i><small>Scroll</small></div>
+  </div>
+
+  <!-- Menu: poster grid on black, chapter list on white -->
+  <nav class="menu" id="menu" aria-label="Chapters" aria-hidden="true">
+    <div class="menu-dark">
+      <p class="menu-kicker">Featured art</p>
+      <div class="menu-grid" aria-hidden="true">
+        <div class="col">
+          <img src="assets/story/story-red.webp" alt="" loading="lazy" />
+          <video src="assets/menu/clip-1.mp4" poster="assets/menu/clip-1.jpg" muted loop playsinline preload="none"></video>
+          <img src="assets/story/story-limitless.webp" alt="" loading="lazy" />
+          <img src="assets/reference-final.webp" alt="" loading="lazy" />
+          <img src="assets/story/story-seal.webp?v=2" alt="" loading="lazy" />
+        </div>
+        <div class="col">
+          <img src="assets/story/story-flames.webp" alt="" loading="lazy" />
+          <video style="--ar: 16 / 9" src="assets/menu/clip-2.mp4" poster="assets/menu/clip-2.jpg" muted loop playsinline preload="none"></video>
+          <img src="assets/story/story-eyes.webp" alt="" loading="lazy" />
+        </div>
+        <div class="col">
+          <img src="assets/manga/hollow-purple-page.webp" alt="" loading="lazy" />
+          <video style="--ar: 1 / 1" src="assets/menu/clip-3.mp4" poster="assets/menu/clip-3.jpg" muted loop playsinline preload="none"></video>
+          <img src="assets/story/honored-gojo.webp" alt="" loading="lazy" />
+          <img src="assets/sky.webp" alt="" loading="lazy" />
+        </div>
+      </div>
+    </div>
+    <div class="menu-light">
+      <svg class="menu-goo" aria-hidden="true"><rect fill="#050505" /><path fill="#f4f3ef" /></svg>
+      <ul class="menu-list">
+        <li><a href="#top" data-go="0">Home</a></li>
+        <li><a href="#story" data-go="1">Story</a></li>
+        <li><a href="#honored" data-go="2">Honored One</a></li>
+        <li><a href="#finale" data-go="3">Finale</a></li>
+      </ul>
+      <p class="menu-foot">Fan-made tribute. Art belongs to its artists.</p>
+    </div>
+  </nav>
+  <main class="track" id="track">
+    <section class="stage" id="stage" aria-label="Satoru Gojo hero">
+      <div class="scene" id="scene">
+        <img class="layer" id="sky" src="assets/sky.webp" alt="" />
+        <h1 class="title" id="title"><span>SATORU</span> <span>GOJO</span></h1>
+        <canvas class="gl-layer" id="titleGL" aria-hidden="true"></canvas>
+        <img class="layer" id="sukuna" src="assets/sukuna.webp" alt="" />
+        <img class="layer" id="gojo" src="assets/gojo.webp" alt="Satoru Gojo, arm raised" />
+        <canvas class="gl-layer" id="gojoGL" aria-hidden="true"></canvas>
+        <div class="title outline" id="titleOutline" aria-hidden="true"><span>SATORU</span> <span>GOJO</span></div>
+        <div class="vignette" id="vignette"></div>
+      </div>
+
+      <div class="ui" id="ui">
+        <p class="side left"><span class="jp" lang="ja">五条悟</span>The Strongest Sorcerer of Today</p>
+        <p class="side right">Special Grade · Jujutsu High<span class="jp" lang="ja">特級呪術師</span></p>
+      </div>
+
+      <div class="hook" id="hook" aria-hidden="true">
+        <i class="hook-flash"></i>
+        <canvas class="gl-layer" id="hookGL" aria-hidden="true"></canvas>
+        <h2 class="hook-title">
+          <span class="l1" data-split>The Strongest of Today</span>
+          <span class="vs"><b class="flare"></b><em>vs</em></span>
+          <span class="l2" data-split>The Strongest in History</span>
+        </h2>
+        <p class="hook-sub">One sky. Two monsters. Only one walks away.</p>
+        <p class="hook-jp" lang="ja">現代最強<i>対</i>史上最強</p>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Story: the stacked word (dust) and the lore, chapter by chapter -->
+  <section class="st" id="story" aria-label="Story">
+    <div class="st-stage">
+      <div class="st-bg" aria-hidden="true">
+        <img src="assets/story/story-eyes.webp" alt="" class="on" />
+        <img src="assets/story/story-limitless.webp" alt="" />
+        <img src="assets/story/story-flames.webp" alt="" />
+        <img src="assets/story/story-seal.webp?v=2" alt="" class="seal" />
+      </div>
+      <p class="st-jp" lang="ja" aria-hidden="true">物語</p>
+      <h2 class="st-word" id="stWord" aria-label="Story"><small>the</small><span>S</span><span>T</span><span>O</span><span>R</span><span>Y</span></h2>
+      <canvas class="gl-layer" id="storyGL" aria-hidden="true"></canvas>
+      <div class="st-copy">
+        <p class="st-hook">Born the strongest.<br />Raised alone at the top.</p>
+        <div class="st-scroll">
+          <div class="st-lore" id="stLore">
+            <article><h3><em>I</em>The Six Eyes<span class="jp" lang="ja">六眼</span></h3><p>He was born into the Gojo clan with two gifts at once: the Six Eyes and the Limitless. Nobody alive had seen the pair together. The day he opened his eyes, every curse in Japan grew a little more careful.</p></article>
+            <article><h3><em>II</em>Limitless<span class="jp" lang="ja">無下限</span></h3><p>Between him and the world sits an infinity nothing can cross. Blue pulls everything toward a single point. Red throws it all away. Fold them together and the space in between simply stops existing.</p></article>
+            <article><h3><em>III</em>The Honored One<span class="jp" lang="ja">覚醒</span></h3><p>As a student he was cut down and left for dead. He came back laughing, lit from the inside, finally understanding what he was. Throughout heaven and earth, he alone is the honored one.</p></article>
+            <article><h3><em>IV</em>Sealed, then free<span class="jp" lang="ja">封印</span></h3><p>In Shibuya they locked him in a prison made of time. The world fell apart without him. When the seal broke, the strongest of today walked out to meet the strongest in history.</p></article>
+          </div>
+        </div>
+      </div>
+      <div class="st-fade" aria-hidden="true"></div>
+    </div>
+  </section>
+
+
+
+  <!-- The Honored One: the awakening quote lights up word by word (replaces Unlimited Void) -->
+  <section class="ho" id="honored" aria-label="Throughout Heaven and Earth, I alone am the Honored One">
+    <div class="ho-stage">
+      <div class="ho-inner">
+        <img class="ho-bg" src="assets/story/honored-gojo.webp" alt="" />
+        <canvas class="ho-gl" id="hoGL" aria-hidden="true"></canvas>
+          <p class="ho-jp" lang="ja" aria-hidden="true">天上天下唯我独尊</p>
+          <canvas class="ho-fx" id="hoFx" aria-hidden="true"></canvas>
+        <i class="ho-flash" aria-hidden="true"></i>
+        <div class="ho-copy">
+                    <p class="ho-line ho-l1"><span class="ho-tag">Blue<b lang="ja">蒼</b></span>Throughout Heaven and Earth,</p>
+          <p class="ho-line ho-l2">I alone am the <em>Honored One.</em><span class="ho-tag"><b lang="ja">赫</b>Red</span></p>
+          <p class="ho-sign">Hollow Technique · Purple<span class="jp" lang="ja">虚式 茈</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finale: the closing title card + credits -->
+  <section class="fi" id="finale" aria-label="Nah, I'd win">
+    <div class="fi-stage">
+      <img class="fi-bg" src="assets/story/story-red.webp" alt="" loading="lazy" />
+      <canvas class="fi-embers" id="fiEmbers" aria-hidden="true"></canvas>
+      <div class="fi-copy">
+        <p class="fi-jp" lang="ja" aria-hidden="true">最強</p>
+        <p class="fi-kicker"><i></i>Asked if he could win<span class="jp" lang="ja">勝てるか</span><i></i></p>
+        <h2 class="fi-title"><span class="ln"><b>Nah,</b></span><span class="ln"><b>I&rsquo;d win.</b></span></h2>
+        <p class="fi-sub">The strongest of today. Stand proud.<span class="jp" lang="ja">現代最強</span></p>
+        <a class="fi-cta" href="#top" data-go="0"><span>Back to the beginning<span class="jp" lang="ja">最初へ</span></span><i aria-hidden="true"></i></a>
+      </div>
+      <footer class="fi-foot">
+        <span>Fan-made tribute</span>
+        <span>Jujutsu Kaisen &copy; Gege Akutami / Shueisha</span>
+        <span>Art belongs to its artists</span>
+      </footer>
+    </div>
+  </section>
+
+  <script src="js/loader.js?v=4"></script>
+  <script src="js/smooth.js?v=1"></script>
+  <script src="js/dissolve.js?v=14"></script>
+  <script src="js/main.js?v=33"></script>
+  <script src="js/story.js?v=7"></script>
+  <script src="js/finale.js?v=11"></script>
+  <script type="module" src="js/orbs3d.js?v=2"></script>
+  <script src="js/frame.js?v=10"></script>
+  <script src="js/cover.js?v=5"></script>
+</body>
+</html>
