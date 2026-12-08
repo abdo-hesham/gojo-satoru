@@ -141,7 +141,7 @@
       // the screen minus a circle (evenodd), in the stage's own px: the scale is around the
       // circle's centre, so only the radius changes
       const r = Math.max(0.01, R / sc), X = x.toFixed(1), Y = y.toFixed(1);
-      st.clipPath = `path(evenodd, "M-4 -4H${vw + 4}V${vh + 4}H-4Z M${(x - r).toFixed(1)} ${Y}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0Z")`;
+      st.clipPath = `path(evenodd, "M-4 -4H${vw + 4}V${vh * 1.5}H-4Z M${(x - r).toFixed(1)} ${Y}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0Z")`;
       void X;
       const fade = 1 - clamp((R / maxR - 0.6) / 0.4);
       place(ring, x, y, R, k > 0.01 ? clamp(R / 30) * fade : 0);
@@ -206,7 +206,7 @@
         // joined along the left edge (zero width), in the stage's own px
         const pt = ([x, y]) => `${(x - tx).toFixed(1)}px ${(y - ty).toFixed(1)}px`;
         const ring = [[-4, -4], [vw + 4, -4], [vw + 4, top[N][1]], ...top.slice().reverse(), [-4, top[0][1]],
-          [-4, bot[0][1]], ...bot, [vw + 4, bot[N][1]], [vw + 4, vh + 4], [-4, vh + 4]];
+          [-4, bot[0][1]], ...bot, [vw + 4, bot[N][1]], [vw + 4, vh * 1.5], [-4, vh * 1.5]];
         st.clipPath = `polygon(evenodd, ${ring.map(pt).join(',')})`;
       } else st.clipPath = '';
       glow = reach * (1 - clamp((open - 0.55) / 0.45));

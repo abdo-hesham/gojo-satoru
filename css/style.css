@@ -701,3 +701,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .ho { z-index: 2; display: flow-root; }
 .fi { z-index: 1; display: flow-root; }
 .ho-stage, .fi-stage { margin-top: -100vh; box-shadow: none; }
+/* iOS: stages are 100svh, but with the toolbar collapsed the screen is taller (lvh) and the
+   next stage, pinned underneath, would show in the strip below. A solid shadow under the
+   stage fills that strip (shadows are not clipped by the stage's own overflow). */
+.st-stage, .ho-stage { box-shadow: 0 30vh 0 #000; }
